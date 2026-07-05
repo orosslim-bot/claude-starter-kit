@@ -1,0 +1,24 @@
+{
+  "_說明": [
+    "敏感操作攔截 hook 範本——maintenance.md 第 1 節的自動化（failure-cases 案例 3 的法）。",
+    "啟用方式（SETUP Step 3 選用項，須經使用者核准）：",
+    "1. 把下方 hooks 區塊併入專案的 .claude/settings.json（不要連 _說明 一起複製）。",
+    "2. 把 command 裡的 <kit路徑> 換成 sensitive-guard.py 的實際絕對路徑。",
+    "3. 攔截樣式在 sensitive-guard.py 的 PATTERNS，按專案調整；誤攔時修窄樣式，不要整支停用。",
+    "限制：hook 只擋 Bash 指令這一條管道；且樣式僅覆蓋部分情境（例：「對外發送」類目前只攔",
+    "force push，寄信／部署／API 寫入／一般 push 皆無自動攔截）。其餘靠 maintenance.md 第 1 節自律。"
+  ],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 <kit路徑>/scripts/sensitive-guard.py"
+          }
+        ]
+      }
+    ]
+  }
+}
